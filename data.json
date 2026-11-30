@@ -4,7 +4,7 @@
     "domain": "hackerdom.farkhad.dev",
     "source": "https://2019.hackerdom.ru/board/",
     "team": "f4rkh4d",
-    "total_points": 11600,
+    "total_points": 11700,
     "rank": 14,
     "updated_at": "2026-11-30"
   },
@@ -624,6 +624,14 @@
       "points": 100,
       "flag": "232bd3180db2e7261ad2d94b725c9008",
       "method": "Извлечение встроенного шрифта Julius из style.css (font.training.hackerdom.ru), определение сдвига глифов (-15 по ASCII 33..126), декодирование 10001 символа и вычисление MD5."
+    },
+    {
+      "id": 74,
+      "category": "Contest",
+      "name": "ЭрЭсА",
+      "points": 100,
+      "flag": "RSA{e4c94e142a2bfb558425c21d423ad5a1854a8a0f7e145b65020e324dd143de86}",
+      "method": "В rsa.py простые p и q выбраны как next_prime(t) и next_prime(4*t), поэтому q ≈ 4*p; факторизация Ферма для 16*N = (8*p)*(2*q) находит множители за 0 шагов."
     }
   ]
 }
