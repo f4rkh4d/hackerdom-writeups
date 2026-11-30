@@ -4,8 +4,8 @@
     "domain": "hackerdom.farkhad.dev",
     "source": "https://2019.hackerdom.ru/board/",
     "team": "f4rkh4d",
-    "total_points": 10500,
-    "rank": 40,
+    "total_points": 10700,
+    "rank": 30,
     "updated_at": "2026-11-30"
   },
   "tasks": [
@@ -536,6 +536,22 @@
       "points": 100,
       "flag": "Bow Road",
       "method": "Разбор трёхслойного туннеля в icmp-tunnel.pcap: ICMP (itun) -> iodine (raw UDP 0x10d19e20 + zlib + IPv4-фрагменты) -> OpenVPN без шифрования (UDP 1194, 0xfa и LZO1X 0x66) -> SMTP с secret.7z и списком паролей (подошёл 3SOr7fzzq3Aj5ONOpJew) -> secret.bmp."
+    },
+    {
+      "id": 34,
+      "category": "Hashes",
+      "name": "Торрент",
+      "points": 100,
+      "flag": "1682",
+      "method": "Восстановление оригинальных файлов lena512color.tiff и lena512.mat из pincode.torrent и перебор 4-значного пин-кода по SHA-1 хешу 24-го куска (d2b746f23570f70639c95387909ec41ccbdbb2a4)."
+    },
+    {
+      "id": 134,
+      "category": "Reverse 2",
+      "name": "Malloc and print flag",
+      "points": 100,
+      "flag": "UPX...? sounds like a delivery service :)",
+      "method": "Распаковка ELF-файла flag с помощью UPX (upx -d) и чтение строки по указателю flag (0x6c2070 -> 0x496628 в .rodata)."
     }
   ]
 }

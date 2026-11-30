@@ -22,19 +22,420 @@
     "inLanguage": "ru"
   }
   </script>
+  <style>
+    :root {
+      --bg: #f6f7f9;
+      --surface: #ffffff;
+      --border: #e1e4e8;
+      --text: #1b1f24;
+      --muted: #59636e;
+      --accent: #0969da;
+      --accent-soft: #eef5ff;
+      --code-bg: #f1f3f5;
+      --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+      --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: var(--sans);
+      font-size: 14px;
+      line-height: 1.5;
+      color: var(--text);
+      background: var(--bg);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    a {
+      color: var(--accent);
+      text-decoration: none;
+    }
+    a:hover { text-decoration: underline; }
+
+    .container {
+      width: 100%;
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* Header */
+    .site-header {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 16px 0;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .brand-title {
+      margin: 0;
+      font-size: 18px;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+      color: var(--text);
+    }
+
+    .brand-sub {
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .header-nav {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      font-size: 13px;
+    }
+
+    .header-nav a {
+      color: var(--muted);
+      font-weight: 500;
+    }
+    .header-nav a:hover {
+      color: var(--text);
+      text-decoration: none;
+    }
+
+    .gh-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 12px;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      background: var(--surface);
+      color: var(--text) !important;
+      font-size: 13px;
+      font-weight: 500;
+      transition: background 0.15s, border-color 0.15s;
+    }
+    .gh-btn:hover {
+      background: var(--bg);
+      border-color: #c8cdd3;
+    }
+
+    /* Main */
+    main {
+      flex: 1;
+      padding: 24px 0 40px;
+    }
+
+    .stats-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+
+    .stat {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 10px 14px;
+      display: flex;
+      flex-direction: column;
+      min-width: 120px;
+    }
+
+    .stat-label {
+      font-size: 11px;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .stat-value {
+      font-size: 17px;
+      font-weight: 600;
+      color: var(--text);
+      margin-top: 2px;
+    }
+
+    .controls {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 14px 16px;
+      margin-bottom: 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .search-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .search-input {
+      flex: 1;
+      min-width: 220px;
+      padding: 7px 11px;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      font-family: var(--sans);
+      font-size: 13px;
+      color: var(--text);
+      background: var(--bg);
+      outline: none;
+    }
+    .search-input:focus {
+      background: var(--surface);
+      border-color: var(--accent);
+    }
+
+    .result-count {
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .cat-filters {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .cat-btn {
+      padding: 4px 10px;
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      background: var(--surface);
+      color: var(--muted);
+      font-size: 12px;
+      font-family: var(--sans);
+      cursor: pointer;
+      transition: all 0.12s;
+    }
+    .cat-btn:hover {
+      border-color: #c5cbd3;
+      color: var(--text);
+    }
+    .cat-btn.active {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #ffffff;
+      font-weight: 500;
+    }
+
+    /* Category sections */
+    .cat-section {
+      margin-bottom: 24px;
+    }
+
+    .cat-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      margin: 0 0 8px;
+      padding: 0 2px;
+    }
+
+    .cat-head h2 {
+      margin: 0;
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    .cat-head span {
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .table-wrap {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      overflow-x: auto;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+    }
+
+    th {
+      text-align: left;
+      font-size: 11px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--muted);
+      background: #fafbfc;
+      padding: 9px 12px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    td {
+      padding: 10px 12px;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+    }
+
+    tr:last-child td { border-bottom: none; }
+    tbody tr:hover { background: #fafbfc; }
+
+    .col-pts {
+      width: 64px;
+      font-family: var(--mono);
+      font-size: 12px;
+      color: var(--muted);
+      white-space: nowrap;
+    }
+
+    .col-task {
+      width: 210px;
+      font-weight: 500;
+    }
+
+    .col-flag {
+      width: 320px;
+    }
+
+    .flag-code {
+      display: inline-block;
+      font-family: var(--mono);
+      font-size: 12px;
+      background: var(--code-bg);
+      padding: 2px 6px;
+      border-radius: 4px;
+      word-break: break-all;
+      color: var(--text);
+    }
+
+    .col-method {
+      color: #363d45;
+    }
+
+    .empty {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 24px;
+      text-align: center;
+      color: var(--muted);
+    }
+
+    /* Footer */
+    .site-footer {
+      background: var(--surface);
+      border-top: 1px solid var(--border);
+      margin-top: auto;
+    }
+
+    .footer-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 18px 0;
+      font-size: 12px;
+      color: var(--muted);
+      flex-wrap: wrap;
+    }
+
+    .footer-links {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .footer-links a {
+      color: var(--muted);
+    }
+    .footer-links a:hover {
+      color: var(--text);
+    }
+  </style>
 </head>
 <body>
-  <h1 id="doc-title">Hackerdom 2019-2020 — Writeups</h1>
-  <p id="doc-meta"></p>
-  <hr>
-  <p>
-    Категория: <span id="cat-filters"></span>
-    &nbsp;|&nbsp;
-    Поиск: <input type="text" id="search" size="30">
-  </p>
-  <div id="content">Loading data.json...</div>
-  <hr>
-  <p><small>Raw JSON: <a href="./data.json">data.json</a></small></p>
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="brand">
+        <h1 class="brand-title" id="doc-title">Hackerdom 2019–2020 — Writeups &amp; Flags</h1>
+        <span class="brand-sub">Тренировки CTF · архив решений команды <strong id="hdr-team">f4rkh4d</strong></span>
+      </div>
+      <nav class="header-nav" aria-label="Ссылки">
+        <a href="https://2019.hackerdom.ru/board/" target="_blank" rel="noopener">2019.hackerdom.ru</a>
+        <a href="./data.json">data.json</a>
+        <a class="gh-btn" href="https://github.com/f4rkh4d/hackerdom-writeups" target="_blank" rel="noopener">
+          <svg width="15" height="15" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+            <path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/>
+          </svg>
+          GitHub
+        </a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <div class="container">
+      <section class="stats-bar" aria-label="Статистика">
+        <div class="stat">
+          <span class="stat-label">Решено</span>
+          <span class="stat-value" id="stat-solved">—</span>
+        </div>
+        <div class="stat">
+          <span class="stat-label">Баллы</span>
+          <span class="stat-value" id="stat-points">—</span>
+        </div>
+        <div class="stat">
+          <span class="stat-label">Место</span>
+          <span class="stat-value" id="stat-rank">—</span>
+        </div>
+        <div class="stat">
+          <span class="stat-label">Обновлено</span>
+          <span class="stat-value" id="stat-updated">—</span>
+        </div>
+      </section>
+
+      <section class="controls" aria-label="Фильтры">
+        <div class="search-row">
+          <input type="search" id="search" class="search-input" placeholder="Поиск по названию, категории, флагу или методу...">
+          <span class="result-count" id="result-count"></span>
+        </div>
+        <div class="cat-filters" id="cat-filters"></div>
+      </section>
+
+      <div id="content" class="empty">Загрузка data.json...</div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <strong>hackerdom.farkhad.dev</strong> · f4rkh4d · Hackerdom 2019–2020 Writeups
+      </div>
+      <div class="footer-links">
+        <a href="https://github.com/f4rkh4d/hackerdom-writeups" target="_blank" rel="noopener">GitHub проекта</a>
+        <a href="https://2019.hackerdom.ru/teams/show/f4rkh4d/" target="_blank" rel="noopener">Профиль на Hackerdom</a>
+        <a href="./data.json">Raw JSON</a>
+        <a href="./sitemap.xml">Sitemap</a>
+      </div>
+    </div>
+  </footer>
 
   <script>
     let allData = null;
@@ -46,6 +447,12 @@
         .replace(/</g, "&lt;")
         .replace(/>/g, "&gt;")
         .replace(/"/g, "&quot;");
+    }
+
+    function updateFilterButtons() {
+      document.querySelectorAll(".cat-btn").forEach(btn => {
+        btn.classList.toggle("active", btn.dataset.cat === activeCat);
+      });
     }
 
     function render() {
@@ -61,6 +468,10 @@
         );
       });
 
+      const shownPts = tasks.reduce((a, b) => a + b.points, 0);
+      document.getElementById("result-count").textContent =
+        `Показано: ${tasks.length} из ${allData.tasks.length} (${shownPts} pts)`;
+
       const grouped = new Map();
       for (const t of tasks) {
         if (!grouped.has(t.category)) grouped.set(t.category, []);
@@ -69,26 +480,41 @@
 
       const container = document.getElementById("content");
       if (grouped.size === 0) {
-        container.innerHTML = "<p>Nothing found.</p>";
+        container.className = "empty";
+        container.innerHTML = "Ничего не найдено.";
         return;
       }
 
+      container.className = "";
       let html = "";
       for (const [cat, list] of grouped.entries()) {
         const pts = list.reduce((a, b) => a + b.points, 0);
-        html += `<h2>${esc(cat)} (${list.length}, ${pts} pts)</h2>`;
-        html += `<table border="1" cellpadding="4" cellspacing="0" width="100%">`;
-        html += `<tr><th align="left">Pts</th><th align="left">Task</th><th align="left">Flag</th><th align="left">Method</th></tr>`;
+        html += `<section class="cat-section">
+          <div class="cat-head">
+            <h2>${esc(cat)}</h2>
+            <span>${list.length} задач · ${pts} pts</span>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th class="col-pts">Pts</th>
+                  <th class="col-task">Task</th>
+                  <th class="col-flag">Flag</th>
+                  <th class="col-method">Method</th>
+                </tr>
+              </thead>
+              <tbody>`;
         for (const t of list) {
           const url = `https://2019.hackerdom.ru/tasks/open/${t.id}/`;
           html += `<tr>
-            <td>${t.points}</td>
-            <td><a href="${url}">${esc(t.name)}</a></td>
-            <td><code>${esc(t.flag)}</code></td>
-            <td>${esc(t.method)}</td>
+            <td class="col-pts">${t.points}</td>
+            <td class="col-task"><a href="${url}" target="_blank" rel="noopener">${esc(t.name)}</a></td>
+            <td class="col-flag"><code class="flag-code">${esc(t.flag)}</code></td>
+            <td class="col-method">${esc(t.method)}</td>
           </tr>`;
         }
-        html += `</table>`;
+        html += `</tbody></table></div></section>`;
       }
       container.innerHTML = html;
     }
@@ -99,26 +525,32 @@
         allData = data;
         const m = data.meta;
         const sumPts = data.tasks.reduce((a, b) => a + b.points, 0);
+
         document.getElementById("doc-title").textContent = m.title;
-        document.getElementById("doc-meta").innerHTML =
-          `Team: <b>${esc(m.team)}</b> | Solved: <b>${data.tasks.length}</b> | Total: <b>${sumPts} pts</b> | Updated: ${esc(m.updated_at)} | Source: <a href="${esc(m.source)}">${esc(m.source)}</a>`;
+        document.getElementById("hdr-team").textContent = m.team;
+        document.getElementById("stat-solved").textContent = `${data.tasks.length}`;
+        document.getElementById("stat-points").textContent = `${sumPts}`;
+        document.getElementById("stat-rank").textContent = m.rank ? `#${m.rank}` : "—";
+        document.getElementById("stat-updated").textContent = m.updated_at;
 
         const cats = ["All", ...new Set(data.tasks.map(t => t.category))];
         const cf = document.getElementById("cat-filters");
-        cats.forEach((c, idx) => {
-          const a = document.createElement("a");
-          a.href = "#";
-          a.textContent = c === "All" ? `All (${data.tasks.length})` : c;
-          a.onclick = (e) => { e.preventDefault(); activeCat = c; render(); };
-          cf.appendChild(a);
-          if (idx < cats.length - 1) cf.appendChild(document.createTextNode(" / "));
+        cats.forEach(c => {
+          const count = c === "All" ? data.tasks.length : data.tasks.filter(t => t.category === c).length;
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "cat-btn" + (c === activeCat ? " active" : "");
+          btn.dataset.cat = c;
+          btn.textContent = `${c === "All" ? "Все" : c} (${count})`;
+          btn.onclick = () => { activeCat = c; updateFilterButtons(); render(); };
+          cf.appendChild(btn);
         });
 
         document.getElementById("search").addEventListener("input", render);
         render();
       })
       .catch(err => {
-        document.getElementById("content").textContent = "Error: " + err;
+        document.getElementById("content").textContent = "Ошибка загрузки: " + err;
       });
   </script>
 </body>
