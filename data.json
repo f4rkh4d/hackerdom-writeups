@@ -4,8 +4,8 @@
     "domain": "hackerdom.farkhad.dev",
     "source": "https://2019.hackerdom.ru/board/",
     "team": "f4rkh4d",
-    "total_points": 4800,
-    "rank": 140,
+    "total_points": 5100,
+    "rank": 129,
     "updated_at": "2026-11-30"
   },
   "tasks": [
@@ -320,6 +320,30 @@
       "points": 100,
       "flag": "flag{91e02cd2b8621d0c05197f645668c5c4}",
       "method": "Сборка TCP-потока передачи данных FTP (/files/zip.zip, 12092 байт) из traffic.pcap и чтение извлечённого flag.png."
+    },
+    {
+      "id": 110,
+      "category": "Assembler",
+      "name": "Xor",
+      "points": 100,
+      "flag": "FLAG_IS_ASMBLRISSOEASY",
+      "method": "Исправление ошибки в x86-ассемблере (xor ax, bx вместо xor bx, ax) и пословный XOR строки с 0x1337 (little-endian: 0x37, 0x13)."
+    },
+    {
+      "id": 114,
+      "category": "Assembler",
+      "name": "Фибоначчи",
+      "points": 100,
+      "flag": "2ecf2bcb2c51cb8d8e53b77640621f45b98a8c2582b15a46b7ec2c74d39b877c",
+      "method": "Побайтовый XOR 69-байтного массива flag с числами Фибоначчи F(0..68) mod 256 (F0 = 0, F1 = 1)."
+    },
+    {
+      "id": 130,
+      "category": "Reverse 2",
+      "name": "Python Crackme",
+      "points": 100,
+      "flag": "sp4ceb4llz of st33l",
+      "method": "Дизассемблирование Python 2.7 байткода crackme.pyc, решение СЛАУ из 5 уравнений на параметры a, d, e, f, i и XOR константы с полученным ключом."
     }
   ]
 }
