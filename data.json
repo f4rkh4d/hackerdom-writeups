@@ -1,0 +1,293 @@
+{
+  "meta": {
+    "title": "Hackerdom 2019–2020 — Writeups & Flags",
+    "domain": "hackerdom.farkhad.dev",
+    "source": "https://2019.hackerdom.ru/board/",
+    "team": "f4rkh4d",
+    "total_points": 4400,
+    "rank": 155,
+    "updated_at": "2026-11-30"
+  },
+  "tasks": [
+    {
+      "id": 117,
+      "category": "Exam",
+      "name": "Easy RSA",
+      "points": 1000,
+      "flag": "Prime-numbers-are-enough-close!",
+      "method": "Факторизация Ферма 1000-битного модуля N (простые p и q расположены близко друг к другу), затем расшифровка с e = 17."
+    },
+    {
+      "id": 2,
+      "category": "Intro",
+      "name": "Perfokaart",
+      "points": 100,
+      "flag": "FLAG-B493801CDB-831ABDDFA628AC31",
+      "method": "Декодирование 80-колоночной перфокарты в кодировке IBM 029 по координатам пробитых отверстий."
+    },
+    {
+      "id": 4,
+      "category": "Intro",
+      "name": "JS Check",
+      "points": 100,
+      "flag": "JAVASCRIPT_CHECK_IS_WEAK",
+      "method": "Деобфускация клиентской проверки пароля (_0xc360[3] + _0xc360[2] = '02l1alk3') и запрос GET /?p=02l1alk3."
+    },
+    {
+      "id": 5,
+      "category": "Intro",
+      "name": "Git",
+      "points": 100,
+      "flag": "FHQ{XApZmqaSa47Wfc8uvsTq}",
+      "method": "Просмотр истории коммитов (git log -p --all): пароль от БД остался в раннем коммите файла www/config.php."
+    },
+    {
+      "id": 9,
+      "category": "Intro",
+      "name": "Фоточка",
+      "points": 100,
+      "flag": "Fhq{c0mpr3ss10n_1s_n0t_4n_0pt10n}",
+      "method": "Распаковка цепочки XZ -> POSIX tar -> 100.jpg; флаг написан на изображении."
+    },
+    {
+      "id": 13,
+      "category": "Cryptography",
+      "name": "Xor 24",
+      "points": 100,
+      "flag": "useanonymizersisrightway",
+      "method": "Разбиение шифртекста по 24 столбцам и подбор единственного байта ключа для каждой позиции по ограничению алфавита [a-z_\\n]."
+    },
+    {
+      "id": 14,
+      "category": "Cryptography",
+      "name": "RSA–7",
+      "points": 100,
+      "flag": "RSA{20d2a2ddfd66c064c693c118694cf4ea3779620fe85023654b80c9b9c5e4613e}",
+      "method": "Атака общего модуля (Common Modulus): gcd(e1, e2) = 1, восстановление m = c1^s1 * c2^s2 mod N."
+    },
+    {
+      "id": 15,
+      "category": "Cryptography",
+      "name": "RSA–5",
+      "points": 100,
+      "flag": "RSA{67b164f07318b742f5b0396807fdb21728c1f7e3ef201f97c1b18aa76c7bc35a}",
+      "method": "Малая экспонента e = 3 и короткое сообщение (< 555 бит): перебор k в c + k*N до точного куба (k = 18)."
+    },
+    {
+      "id": 16,
+      "category": "Cryptography",
+      "name": "Последовательность шифров",
+      "points": 100,
+      "flag": "DRAGON_8446b05078b9779cf46f46cc861f2f8c",
+      "method": "Последовательное снятие 13 слоёв OpenSSL (-md md5, legacy provider) по сигнатуре заголовка 'Salted__' на каждом шаге."
+    },
+    {
+      "id": 17,
+      "category": "Cryptography",
+      "name": "Диффи-Хеллман",
+      "points": 100,
+      "flag": "521 619",
+      "method": "Дискретный логарифм перебором для a, b < 1000 при q = 1357, g = 10, g^a = 419, g^b = 34, g^(ab) = 33 (mod q)."
+    },
+    {
+      "id": 18,
+      "category": "Cryptography",
+      "name": "RSA–3",
+      "points": 100,
+      "flag": "RSA{ff9c4af702ab7d5c3fd901ce50757e3993cab5995daccc4ddd3dbb93f78c8df6}",
+      "method": "p-1 метод Полларда (Pollard's p-1, B = 57000) для гладкого p - 1."
+    },
+    {
+      "id": 19,
+      "category": "Cryptography",
+      "name": "RSA–1",
+      "points": 100,
+      "flag": "RSA{8f9eab1d86afa0c81ff76b13a8c4811775ea359c071f7a001a97bd76d3c3453e}",
+      "method": "Публичная экспонента e = 1: шифртекст c в hex напрямую представляет собой открытый текст."
+    },
+    {
+      "id": 20,
+      "category": "Cryptography",
+      "name": "Древнеримская замена",
+      "points": 100,
+      "flag": "fhqcryptosimple",
+      "method": "Шифр Цезаря со сдвигом 16: 'vbqwyivxgshofjeiycfbu' -> 'flagisfhqcryptosimple'."
+    },
+    {
+      "id": 21,
+      "category": "Cryptography",
+      "name": "RSA–2",
+      "points": 100,
+      "flag": "RSA{f2a67c9d8edaa0212dcf12708e78b659827c54f18ef496736dfee957620828e7}",
+      "method": "Значение функции Эйлера phi(N) задано в условии; прямое вычисление d = e^(-1) mod phi и m = c^d mod N."
+    },
+    {
+      "id": 23,
+      "category": "Cryptography",
+      "name": "Vkupu zts",
+      "points": 100,
+      "flag": "aliceinwonderland",
+      "method": "Моноалфавитная замена на отрывке из «Алисы в Стране чудес» (гл. 7); в конце текста строка 'flagisaliceinwonderland'."
+    },
+    {
+      "id": 24,
+      "category": "Cryptography",
+      "name": "Counter-Terrorists Win",
+      "points": 100,
+      "flag": "I can run any evil code on your server :D",
+      "method": "Перебор начального ключа k0 (k0 = 79) и обращение y = x + (x mod k) с инкрементом k на каждом символе."
+    },
+    {
+      "id": 25,
+      "category": "Cryptography",
+      "name": "RSA–8",
+      "points": 100,
+      "flag": "RSA{d593f2a94c49174f80006661c3920cf51428b752e0f563976fd0854c77085a56}",
+      "method": "Атака Хастада (Håstad's Broadcast Attack) для e = 3 по трём модулям N1, N2, N3 через китайскую теорему об остатках и извлечение кубического корня."
+    },
+    {
+      "id": 26,
+      "category": "Cryptography",
+      "name": "RSA–6",
+      "points": 100,
+      "flag": "RSA{b6f4d4efc3356ff626e011cb489c738df8a942a8b6cb876abc6c9e0fc41168a8}",
+      "method": "Атака Винера (Wiener's Attack): разложение e/N в цепную дробь и восстановление малого секретного показателя d."
+    },
+    {
+      "id": 27,
+      "category": "Cryptography",
+      "name": "QR Xor",
+      "points": 100,
+      "flag": "youknowbmpstructure",
+      "method": "Восстановление 36-байтного XOR-ключа по известному 54-байтному заголовку 24-битного BMP (480x480) и декодирование QR-кода."
+    },
+    {
+      "id": 28,
+      "category": "Cryptography",
+      "name": "RSA–4",
+      "points": 100,
+      "flag": "RSA{fc67f0f1799bb542a23ff783ea51f3eb9714d9b2afee2469a85d0abab81be7ed}",
+      "method": "Факторизация Ферма для близких простых множителей p и q."
+    },
+    {
+      "id": 29,
+      "category": "Cryptography",
+      "name": "RSA–9",
+      "points": 100,
+      "flag": "RSA{61991124495b35ab4c34c2c10883a61e79d1ab168d0ab773de9e4a4455c796c0}",
+      "method": "Атака Франклина-Рейтера (Franklin-Reiter) для связанных сообщений m2 = 256*m1 + ord('}') через НОД многочленов над Z_N[x]."
+    },
+    {
+      "id": 31,
+      "category": "Hashes",
+      "name": "Rolling hash",
+      "points": 100,
+      "flag": "Good Luck",
+      "method": "Полиномиальный хеш по основанию 256 без модуля эквивалентен big-endian представлению байтов числа."
+    },
+    {
+      "id": 33,
+      "category": "Hashes",
+      "name": "SHA-1",
+      "points": 100,
+      "flag": "48285312",
+      "method": "Полный перебор 8-значных числовых паролей (10^8) на C с CommonCrypto CC_SHA1."
+    },
+    {
+      "id": 35,
+      "category": "Hashes",
+      "name": "День рождения",
+      "points": 100,
+      "flag": "1979",
+      "method": "Перебор форматов дат рождения по MD5: совпадение для '13081979', год рождения — 1979."
+    },
+    {
+      "id": 37,
+      "category": "Hashes",
+      "name": "Hexstrings",
+      "points": 100,
+      "flag": "easyctf{1_h0p3_y0u_d1dn7_d0_7h47_by_h4nd}",
+      "method": "Посимвольная таблица MD5 для печатных ASCII-символов; в конце расшифрованного текста находится флаг."
+    },
+    {
+      "id": 51,
+      "category": "Steganography",
+      "name": "Сонет",
+      "points": 100,
+      "flag": "unicodecanhelpus",
+      "method": "В word/document.xml расставлены невидимые символы U+200B (Zero Width Space); буквы непосредственно перед ними образуют флаг."
+    },
+    {
+      "id": 52,
+      "category": "Steganography",
+      "name": "KEEP CALM",
+      "points": 100,
+      "flag": "welcometosteganography",
+      "method": "Увеличение обрезанной высоты в чанке IHDR (с 612 до 728 по фактическому размеру IDAT) с пересчётом CRC32."
+    },
+    {
+      "id": 56,
+      "category": "Steganography",
+      "name": "Белый квадрат",
+      "points": 100,
+      "flag": "keyaa956e7549bb1b98043a",
+      "method": "Палитра GIF состояла из одинаковых белых цветов; перекрашивание индексов 0 и 1 в чёрный/белый выявило QR-код."
+    },
+    {
+      "id": 58,
+      "category": "Steganography",
+      "name": "PNG",
+      "points": 100,
+      "flag": "hewasaherobutnowasalad",
+      "method": "Извлечение чанка iTXt Comment и расшифровка сдвигом Цезаря (-7)."
+    },
+    {
+      "id": 62,
+      "category": "Network",
+      "name": "HTTP + PSD = ♥",
+      "points": 100,
+      "flag": "MMA{sneak_spy_sisters}",
+      "method": "Сборка /flag.zip из ответов HTTP 206 Partial Content (Content-Range), распаковка flag.psd и рендер слоёв."
+    },
+    {
+      "id": 65,
+      "category": "Network",
+      "name": "Find password",
+      "points": 100,
+      "flag": "flag{bigdataisaproblemnotasolution}",
+      "method": "Восстановление клиентского потока Telnet (TCP/23) из find_password.pcapng."
+    },
+    {
+      "id": 66,
+      "category": "Network",
+      "name": "IP-адрес",
+      "points": 100,
+      "flag": "d7eef314f7b57a2860a500fcdbde3409",
+      "method": "Восстановление подменённого IP-адреса сервера в подсети 95.211.0.0/16 по контрольной сумме IP-заголовка (95.211.102.232) и вычисление MD5."
+    },
+    {
+      "id": 67,
+      "category": "Network",
+      "name": "USB",
+      "points": 100,
+      "flag": "flag{k3yb0ard_sn4ke_2.0}",
+      "method": "Декодирование USB HID клавиатурных пакетов с симуляцией 2D-перемещений курсора (стрелки вверх/вниз, Enter)."
+    },
+    {
+      "id": 68,
+      "category": "Network",
+      "name": "Netdump",
+      "points": 100,
+      "flag": "JUSTASTRANGEICMPBYTES",
+      "method": "Извлечение 1-байтной полезной нагрузки из каждого пакета ICMP Echo Request в secret.pcap."
+    },
+    {
+      "id": 90,
+      "category": "HTTP",
+      "name": "Hidden flag",
+      "points": 100,
+      "flag": "88d2feb2bb0ce3d30c6c7f0c93d9fb57",
+      "method": "Извлечение маски флага из HTTP-заголовка X-Flag (4 неизвестных hex-символа) и подбор по проверке SHA256(SHA256(flag))."
+    }
+  ]
+}
