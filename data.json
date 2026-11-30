@@ -470,8 +470,8 @@
       "category": "Reverse",
       "name": "Disclaimer",
       "points": 100,
-      "flag": "b8ba7d02477ae31f0344307739381075",
-      "method": "Разбор цикла на 9 999 999 итераций в disclaimer.exe: извлечение 59 строк из .rsrc (RT_STRING 1000..1058), эмуляция SHLWAPI.HashData и XOR в 4 DWORD по модулю периода 236."
+      "flag": "ed17edbadc0de907acce5570a11b002e",
+      "method": "Разбор цикла на 9 999 999 итераций в disclaimer.exe: извлечение 59 строк из .rsrc (RT_STRING 1000..1058), эмуляция SHLWAPI.HashData (обратный обход байтов) и XOR в 4 DWORD по модулю периода 236."
     },
     {
       "id": 136,
