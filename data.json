@@ -4,7 +4,7 @@
     "domain": "hackerdom.farkhad.dev",
     "source": "https://2019.hackerdom.ru/board/",
     "team": "f4rkh4d",
-    "total_points": 7200,
+    "total_points": 8000,
     "rank": 129,
     "updated_at": "2026-11-30"
   },
@@ -368,6 +368,70 @@
       "points": 100,
       "flag": "0h_mY_God_T3h_fl4g1",
       "method": "Дизассемблирование check_password.exe: логин в .rdata (0x402108) XOR 0x98 -> 'home_02', затем пароль в .rdata (0x402114) XOR (sum(login) & 0xff = 0x6a)."
+    },
+    {
+      "id": 109,
+      "category": "Assembler",
+      "name": "Keygen",
+      "points": 100,
+      "flag": "K3yg3nm3",
+      "method": "Дизассемблирование keygen.exe: серийный номер формируется как hex от XOR имени с [0x10, 0x20, 0x30]. Обратный XOR для 5B134977135E7D13."
+    },
+    {
+      "id": 111,
+      "category": "Assembler",
+      "name": "Crackme",
+      "points": 100,
+      "flag": "Ea5yR3versing",
+      "method": "Дизассемблирование crackme.exe: проверки input[0]=='E', input[1]=='a', strncmp(input+2, '5y', 2), strcmp(input+4, 'R3versing')."
+    },
+    {
+      "id": 112,
+      "category": "Assembler",
+      "name": "Две программы — один флаг",
+      "points": 100,
+      "flag": "gqvqgqvqgqvqgqvqgqvq",
+      "method": "Из one.exe: s[1]=s[0]+10, s[2]=s[0]+15, s[3]=s[0]+10; из two.exe: len%4==0, период 4, сумма байтов 0x8bb (2235) -> 5 повторов 'gqvq'."
+    },
+    {
+      "id": 113,
+      "category": "Assembler",
+      "name": "Simple Cryptor",
+      "points": 100,
+      "flag": "IT_1S_REAL1Y_SIMPL3",
+      "method": "Обращение побайтового алгоритма cryptor.exe (if c>0x60: c+=5; if '0'<=c<='9': c-=7; c^=5) для строки 'LQZ/VZW@DI/\\ZVLHUI)'."
+    },
+    {
+      "id": 124,
+      "category": "Reverse",
+      "name": "Don't exit",
+      "points": 100,
+      "flag": "welcome_to_csaw!",
+      "method": "Дизассемблирование encrypted-key.exe: до вызова exit(-1) на стеке формируется массив байтов, который после exit расшифровывается через XOR 0xFF."
+    },
+    {
+      "id": 131,
+      "category": "Reverse 2",
+      "name": "Валидация пароля",
+      "points": 100,
+      "flag": "af5b6028-fffe3926-LOLKEY",
+      "method": "Дизассемблирование validate.exe: вычисление двух 32-битных хешей h1 (база 9) и h2 (обратный порядок, база 167, mod 11) для 'superadmin' в формате %08x-%08x-LOLKEY."
+    },
+    {
+      "id": 133,
+      "category": "Reverse 2",
+      "name": "Jar Crackme",
+      "points": 100,
+      "flag": "1a_JAVa_D_bomb_Atomik",
+      "method": "Разбор байткода Main.class из crackme.jar: побайтовый XOR двух 21-элементных массивов целых чисел."
+    },
+    {
+      "id": 135,
+      "category": "Reverse 3",
+      "name": "WM_KEYDOWN",
+      "points": 100,
+      "flag": "I LOVE AYAHUASCA",
+      "method": "Дизассемблирование обработчика WM_KEYDOWN (0x40118e): обращение CBC-XOR цепочки (p[0]=t[0]^2, p[i]=t[i]^t[i-1]) для 16 байт из .data (0x403048)."
     }
   ]
 }

@@ -1,0 +1,33 @@
+# Hackerdom 2019–2020 — CTF Writeups & Flags
+
+Архив решений и флагов тренировочной CTF-платформы [2019.hackerdom.ru/board](https://2019.hackerdom.ru/board/) (сезон 2019–2020).
+
+- **Сайт:** https://hackerdom.farkhad.dev/
+- **Команда:** `f4rkh4d`
+- **Решено задач:** 53 (8000 баллов)
+- **Исходные данные:** [`data.json`](./data.json)
+
+## Категории
+
+| Категория | Решено | Баллы | Задачи |
+| --- | ---: | ---: | --- |
+| **Exam** | 3 | 3000 | Easy RSA (1000), Find key in jar (500), Bits reverse (1500) |
+| **Cryptography** | 16 | 1600 | RSA 1–9, Xor 24, QR Xor, Диффи-Хеллман, Древнеримская замена, Vkupu zts, Последовательность шифров, Counter-Terrorists Win |
+| **Assembler** | 6 | 600 | Xor, Фибоначчи, Keygen, Crackme, Две программы — один флаг, Simple Cryptor |
+| **Network** | 5 | 500 | HTTP + PSD = ♥, Find password, IP-адрес, USB, Netdump |
+| **Intro** | 4 | 400 | Perfokaart, JS Check, Git, Фоточка |
+| **Hashes** | 4 | 400 | Rolling hash, SHA-1, День рождения, Hexstrings |
+| **Steganography** | 4 | 400 | Сонет, KEEP CALM, Белый квадрат, PNG |
+| **Reverse 2** | 4 | 400 | Python Crackme, Найди пароль, Валидация пароля, Jar Crackme |
+| **Contest** | 3 | 300 | ПэЭнГэ, ТэЭксТэ, ТиСиПи |
+| **HTTP** | 1 | 100 | Hidden flag |
+| **Network 2** | 1 | 100 | FTP |
+| **Reverse** | 1 | 100 | Don't exit |
+| **Reverse 3** | 1 | 100 | WM_KEYDOWN |
+
+## Структура репозитория
+
+- `index.html` — статическая страница архива решений с поиском и фильтрацией по категориям
+- `data.json` — все флаги и краткие описания методов решения
+- `robots.txt`, `sitemap.xml` — файлы для поисковой индексации
+- `CNAME` — привязка домена `hackerdom.farkhad.dev`
