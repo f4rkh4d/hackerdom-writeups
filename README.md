@@ -4,7 +4,7 @@
 
 - **Сайт:** https://hackerdom.farkhad.dev/
 - **Команда:** `f4rkh4d`
-- **Решено задач:** 73 (11200 баллов, 20 место)
+- **Решено задач:** 75 (11400 баллов, 15 место)
 - **Исходные данные:** [`data.json`](./data.json)
 
 ## Категории
@@ -13,7 +13,7 @@
 | --- | ---: | ---: | --- |
 | **Exam** | 4 | 4300 | Easy RSA (1000), Find key in jar (500), Bits reverse (1500), Giuseppe Tartini (1300) |
 | **Cryptography** | 16 | 1600 | RSA 1–9, Xor 24, QR Xor, Диффи-Хеллман, Древнеримская замена, Vkupu zts, Последовательность шифров, Counter-Terrorists Win |
-| **Steganography** | 7 | 700 | Сонет, KEEP CALM, Белый квадрат, PNG, Гарри?, PDF **, Адам |
+| **Steganography** | 9 | 900 | Сонет, KEEP CALM, Белый квадрат, PNG, Гарри?, PDF **, Адам, Nyan task, Звуки шума |
 | **Assembler** | 6 | 600 | Xor, Фибоначчи, Keygen, Crackme, Две программы — один флаг, Simple Cryptor |
 | **Intro** | 7 | 700 | XB, Угадай число, Perfokaart, JS Check, Git, Фоточка, XCF |
 | **Network** | 5 | 500 | HTTP + PSD = ♥, Find password, IP-адрес, USB, Netdump |

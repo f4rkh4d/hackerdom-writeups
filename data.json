@@ -4,8 +4,8 @@
     "domain": "hackerdom.farkhad.dev",
     "source": "https://2019.hackerdom.ru/board/",
     "team": "f4rkh4d",
-    "total_points": 11200,
-    "rank": 20,
+    "total_points": 11400,
+    "rank": 15,
     "updated_at": "2026-11-30"
   },
   "tasks": [
@@ -592,6 +592,22 @@
       "points": 100,
       "flag": "BZ9dmq4c8g9G7bAY",
       "method": "Распаковка ASPack в registration.exe через эмуляцию x86 до OEP (0x4016bb) и восстановление 16-символьного ключа из посимвольных проверок (0x40119b..0x40129f)."
+    },
+    {
+      "id": 50,
+      "category": "Steganography",
+      "name": "Nyan task",
+      "points": 100,
+      "flag": "RUCTF_ca8250c2b4b50581afc9ffd1f403f3f2",
+      "method": "Отображение 256 записей палитры PLTE (nyan-task.png) в сетку 16x16 по признаку фонового цвета (11, 65, 119): получен 2D-код Data Matrix со ссылкой u.to/P4JUBg -> RUCTF_ca8250c2b4b50581afc9ffd1f403f3f2."
+    },
+    {
+      "id": 49,
+      "category": "Steganography",
+      "name": "Звуки шума",
+      "points": 100,
+      "flag": "key2a5d0824c07151f44eea",
+      "method": "Анализ гистограммы амплитуд noise.wav выявил ступеньку на уровне ±16384: чередование громкого и тихого белого шума с единицей 220 сэмплов кодирует азбуку Морзе -> key2a5d0824c07151f44eea."
     }
   ]
 }
