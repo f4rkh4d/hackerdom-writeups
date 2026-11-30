@@ -4,7 +4,7 @@
     "domain": "hackerdom.farkhad.dev",
     "source": "https://2019.hackerdom.ru/board/",
     "team": "f4rkh4d",
-    "total_points": 5100,
+    "total_points": 7200,
     "rank": 129,
     "updated_at": "2026-11-30"
   },
@@ -16,6 +16,22 @@
       "points": 1000,
       "flag": "Prime-numbers-are-enough-close!",
       "method": "Факторизация Ферма 1000-битного модуля N (простые p и q расположены близко друг к другу), затем расшифровка с e = 17."
+    },
+    {
+      "id": 119,
+      "category": "Exam",
+      "name": "Find key in jar",
+      "points": 500,
+      "flag": "1_l0ve_th3m_fishes_cause_they_so",
+      "method": "Разбор Java-сериализации Mustash из HandleBar.class (Base64 + Modified UTF-8: 0xC0 0x80 -> 0x00) и XOR с ключом 'tigerappleipodiphoneapplemacbook'."
+    },
+    {
+      "id": 120,
+      "category": "Exam",
+      "name": "Bits reverse",
+      "points": 1500,
+      "flag": "Rev3rs3!",
+      "method": "Дизассемблирование bits.exe (0x401050): циклический сдвиг буфера на 1 байт и сбор j-го бита (buf[j] ^ key[j]) с ключом из .data (0x40d000). Обращение битовой матрицы для [43, 44, 109, 92, 109, 60, 110, 104]."
     },
     {
       "id": 2,
@@ -344,6 +360,14 @@
       "points": 100,
       "flag": "sp4ceb4llz of st33l",
       "method": "Дизассемблирование Python 2.7 байткода crackme.pyc, решение СЛАУ из 5 уравнений на параметры a, d, e, f, i и XOR константы с полученным ключом."
+    },
+    {
+      "id": 129,
+      "category": "Reverse 2",
+      "name": "Найди пароль",
+      "points": 100,
+      "flag": "0h_mY_God_T3h_fl4g1",
+      "method": "Дизассемблирование check_password.exe: логин в .rdata (0x402108) XOR 0x98 -> 'home_02', затем пароль в .rdata (0x402114) XOR (sum(login) & 0xff = 0x6a)."
     }
   ]
 }
