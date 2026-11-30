@@ -4,8 +4,8 @@
     "domain": "hackerdom.farkhad.dev",
     "source": "https://2019.hackerdom.ru/board/",
     "team": "f4rkh4d",
-    "total_points": 8600,
-    "rank": 129,
+    "total_points": 10500,
+    "rank": 40,
     "updated_at": "2026-11-30"
   },
   "tasks": [
@@ -480,6 +480,62 @@
       "points": 100,
       "flag": "DEC EAX, EAX",
       "method": "Поиск ссылки на строку 'Good work.' (0x4217ec) в crackme.exe и извлечение 12-байтного пароля из .rdata по адресу 0x4217d8."
+    },
+    {
+      "id": 116,
+      "category": "Exam",
+      "name": "Giuseppe Tartini",
+      "points": 1300,
+      "flag": "Aitareya Upanishad",
+      "method": "Распаковка цепочки вложений: tartini.mp3 -> RAR (answer_is_here_dixon.mp3) -> хвост после ID3v1 (8511077) -> bzip2 (второй MP3) -> хвост после конца MP3 (20142497) -> XZ -> текст Aitareya Upanishad."
+    },
+    {
+      "id": 75,
+      "category": "Contest",
+      "name": "БэЭмПэ",
+      "points": 100,
+      "flag": "The Picture of Dorian Gray",
+      "method": "Извлечение младших битов (LSB) каналов RGB сверху вниз из elephant.bmp: текст книги Project Gutenberg «The Picture of Dorian Gray»."
+    },
+    {
+      "id": 57,
+      "category": "Steganography",
+      "name": "Гарри?",
+      "points": 100,
+      "flag": "You don't know the power of the dark side",
+      "method": "Извлечение битов из разницы каналов L - R (значения 0 и -256) в harry.wav: получен скрытый WAV (GSM 6.10) с фразой Дарта Вейдера."
+    },
+    {
+      "id": 59,
+      "category": "Steganography",
+      "name": "PDF **",
+      "points": 100,
+      "flag": "Iteration",
+      "method": "Расшифровка trigger.pdf (qpdf --decrypt), анализ JS (app.language=\"KOR\" -> кратности 76, 81, 85) и наложение соответствующих страниц по частоте пробелов."
+    },
+    {
+      "id": 55,
+      "category": "Steganography",
+      "name": "Адам",
+      "points": 100,
+      "flag": "you_know_png_interlacing_method",
+      "method": "Извлечение Adam7-проходов 1–3 (каждый 4-й пиксель по X и Y) из adam.png и декодирование появившегося в центре QR-кода."
+    },
+    {
+      "id": 8,
+      "category": "Intro",
+      "name": "XCF",
+      "points": 100,
+      "flag": "FHQ(alalax_is_just_delirium)",
+      "method": "Разбор слоёв GIMP-файла openme.xcf (RLE-тайлы), рендер скрытого слоя qrcode.png и декодирование 2D-кода MaxiCode."
+    },
+    {
+      "id": 78,
+      "category": "Network 2",
+      "name": "ICMP **",
+      "points": 100,
+      "flag": "Bow Road",
+      "method": "Разбор трёхслойного туннеля в icmp-tunnel.pcap: ICMP (itun) -> iodine (raw UDP 0x10d19e20 + zlib + IPv4-фрагменты) -> OpenVPN без шифрования (UDP 1194, 0xfa и LZO1X 0x66) -> SMTP с secret.7z и списком паролей (подошёл 3SOr7fzzq3Aj5ONOpJew) -> secret.bmp."
     }
   ]
 }
