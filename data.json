@@ -4,7 +4,7 @@
     "domain": "hackerdom.farkhad.dev",
     "source": "https://2019.hackerdom.ru/board/",
     "team": "f4rkh4d",
-    "total_points": 8400,
+    "total_points": 8600,
     "rank": 129,
     "updated_at": "2026-11-30"
   },
@@ -464,6 +464,22 @@
       "points": 100,
       "flag": "05281792536",
       "method": "Дизассемблирование 16-битного DOS-файла main.com: извлечение таблицы переходов конечного автомата (50 состояний по скан-кодам цифр 1..9, 0) и BFS от 0x16 к 0x14."
+    },
+    {
+      "id": 128,
+      "category": "Reverse",
+      "name": "Disclaimer",
+      "points": 100,
+      "flag": "b8ba7d02477ae31f0344307739381075",
+      "method": "Разбор цикла на 9 999 999 итераций в disclaimer.exe: извлечение 59 строк из .rsrc (RT_STRING 1000..1058), эмуляция SHLWAPI.HashData и XOR в 4 DWORD по модулю периода 236."
+    },
+    {
+      "id": 136,
+      "category": "Reverse 3",
+      "name": "Really easy crackme",
+      "points": 100,
+      "flag": "DEC EAX, EAX",
+      "method": "Поиск ссылки на строку 'Good work.' (0x4217ec) в crackme.exe и извлечение 12-байтного пароля из .rdata по адресу 0x4217d8."
     }
   ]
 }

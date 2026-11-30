@@ -4,7 +4,7 @@
 
 - **Сайт:** https://hackerdom.farkhad.dev/
 - **Команда:** `f4rkh4d`
-- **Решено задач:** 57 (8400 баллов)
+- **Решено задач:** 59 (8600 баллов)
 - **Исходные данные:** [`data.json`](./data.json)
 
 ## Категории
@@ -20,8 +20,8 @@
 | **Steganography** | 4 | 400 | Сонет, KEEP CALM, Белый квадрат, PNG |
 | **Reverse 2** | 5 | 500 | Python Crackme, Найди пароль, Валидация пароля, Jar Crackme, What about md5? |
 | **Contest** | 3 | 300 | ПэЭнГэ, ТэЭксТэ, ТиСиПи |
-| **Reverse** | 3 | 300 | Don't exit, Лабиринт, Два аргумента |
-| **Reverse 3** | 2 | 200 | WM_KEYDOWN, PIN code |
+| **Reverse** | 4 | 400 | Don't exit, Лабиринт, Два аргумента, Disclaimer |
+| **Reverse 3** | 3 | 300 | WM_KEYDOWN, PIN code, Really easy crackme |
 | **HTTP** | 1 | 100 | Hidden flag |
 | **Network 2** | 1 | 100 | FTP |
 
