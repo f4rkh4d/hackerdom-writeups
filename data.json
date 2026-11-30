@@ -4,7 +4,7 @@
     "domain": "hackerdom.farkhad.dev",
     "source": "https://2019.hackerdom.ru/board/",
     "team": "f4rkh4d",
-    "total_points": 11400,
+    "total_points": 11500,
     "rank": 15,
     "updated_at": "2026-11-30"
   },
@@ -608,6 +608,14 @@
       "points": 100,
       "flag": "key2a5d0824c07151f44eea",
       "method": "Анализ гистограммы амплитуд noise.wav выявил ступеньку на уровне ±16384: чередование громкого и тихого белого шума с единицей 220 сэмплов кодирует азбуку Морзе -> key2a5d0824c07151f44eea."
+    },
+    {
+      "id": 104,
+      "category": "Linux",
+      "name": "FDD",
+      "points": 100,
+      "flag": "legendary computers",
+      "method": "Анализ образа дискеты fdd.img (FAT12): разбор 16-битного загрузчика, который читает ANSWER.TXT и выполняет XOR 20 байт со смещения 13 с ключом по смещению 0x170."
     }
   ]
 }

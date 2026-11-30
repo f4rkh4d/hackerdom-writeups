@@ -4,7 +4,7 @@
 
 - **Сайт:** https://hackerdom.farkhad.dev/
 - **Команда:** `f4rkh4d`
-- **Решено задач:** 75 (11400 баллов, 15 место)
+- **Решено задач:** 76 (11500 баллов, 15 место)
 - **Исходные данные:** [`data.json`](./data.json)
 
 ## Категории
@@ -24,6 +24,7 @@
 | **Reverse 3** | 4 | 400 | WM_KEYDOWN, PIN code, Really easy crackme, Find serial number |
 | **Network 2** | 2 | 200 | FTP, ICMP ** |
 | **HTTP** | 1 | 100 | Hidden flag |
+| **Linux** | 1 | 100 | FDD |
 
 ## Структура репозитория
 
