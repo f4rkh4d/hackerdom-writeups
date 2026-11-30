@@ -4,7 +4,7 @@
     "domain": "hackerdom.farkhad.dev",
     "source": "https://2019.hackerdom.ru/board/",
     "team": "f4rkh4d",
-    "total_points": 10700,
+    "total_points": 10800,
     "rank": 30,
     "updated_at": "2026-11-30"
   },
@@ -552,6 +552,14 @@
       "points": 100,
       "flag": "UPX...? sounds like a delivery service :)",
       "method": "Распаковка ELF-файла flag с помощью UPX (upx -d) и чтение строки по указателю flag (0x6c2070 -> 0x496628 в .rodata)."
+    },
+    {
+      "id": 1,
+      "category": "Intro",
+      "name": "XB",
+      "points": 100,
+      "flag": "Hello, world!",
+      "method": "Декодирование строки из условия в MD5-хеш 6cd3556deb0da54bca060b4c39479839 -> Hello, world!."
     }
   ]
 }

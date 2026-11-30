@@ -4,7 +4,7 @@
 
 - **Сайт:** https://hackerdom.farkhad.dev/
 - **Команда:** `f4rkh4d`
-- **Решено задач:** 66 (10500 баллов, 40 место)
+- **Решено задач:** 69 (10800 баллов, 30 место)
 - **Исходные данные:** [`data.json`](./data.json)
 
 ## Категории
@@ -15,11 +15,11 @@
 | **Cryptography** | 16 | 1600 | RSA 1–9, Xor 24, QR Xor, Диффи-Хеллман, Древнеримская замена, Vkupu zts, Последовательность шифров, Counter-Terrorists Win |
 | **Steganography** | 7 | 700 | Сонет, KEEP CALM, Белый квадрат, PNG, Гарри?, PDF **, Адам |
 | **Assembler** | 6 | 600 | Xor, Фибоначчи, Keygen, Crackme, Две программы — один флаг, Simple Cryptor |
-| **Intro** | 5 | 500 | Perfokaart, JS Check, Git, Фоточка, XCF |
+| **Intro** | 6 | 600 | XB, Perfokaart, JS Check, Git, Фоточка, XCF |
 | **Network** | 5 | 500 | HTTP + PSD = ♥, Find password, IP-адрес, USB, Netdump |
-| **Reverse 2** | 5 | 500 | Python Crackme, Найди пароль, Валидация пароля, Jar Crackme, What about md5? |
+| **Reverse 2** | 6 | 600 | Python Crackme, Найди пароль, Валидация пароля, Jar Crackme, What about md5?, Malloc and print flag |
 | **Contest** | 4 | 400 | ПэЭнГэ, ТэЭксТэ, ТиСиПи, БэЭмПэ |
-| **Hashes** | 4 | 400 | Rolling hash, SHA-1, День рождения, Hexstrings |
+| **Hashes** | 5 | 500 | Rolling hash, SHA-1, Торрент, День рождения, Hexstrings |
 | **Reverse** | 4 | 400 | Don't exit, Лабиринт, Два аргумента, Disclaimer |
 | **Reverse 3** | 3 | 300 | WM_KEYDOWN, PIN code, Really easy crackme |
 | **Network 2** | 2 | 200 | FTP, ICMP ** |
