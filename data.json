@@ -4,8 +4,8 @@
     "domain": "hackerdom.farkhad.dev",
     "source": "https://2019.hackerdom.ru/board/",
     "team": "f4rkh4d",
-    "total_points": 10800,
-    "rank": 30,
+    "total_points": 11200,
+    "rank": 20,
     "updated_at": "2026-11-30"
   },
   "tasks": [
@@ -560,6 +560,38 @@
       "points": 100,
       "flag": "Hello, world!",
       "method": "Декодирование строки из условия в MD5-хеш 6cd3556deb0da54bca060b4c39479839 -> Hello, world!."
+    },
+    {
+      "id": 137,
+      "category": "Reverse 3",
+      "name": "Find serial number",
+      "points": 100,
+      "flag": "2350641",
+      "method": "Расшифровка секции .text (XOR 0x20 в точке входа 0x4014d3), разбор перестановочного блока по 7 байт (P-box) для имени user и подбор обратной перестановки по CRC32 == 0xb45d7873."
+    },
+    {
+      "id": 126,
+      "category": "Reverse",
+      "name": "Сатурн",
+      "points": 100,
+      "flag": "M4HB3STFR13ND154P1GE0N",
+      "method": "Разбор перехваченного трафика в saturn.pcap (SLL, TCP/1555, Protobuf): извлечение клиентского 10-байтного и серверного 8-байтного XOR-ключей, расшифровка Confidential.pdf."
+    },
+    {
+      "id": 3,
+      "category": "Intro",
+      "name": "Угадай число",
+      "points": 100,
+      "flag": "FHQ{f644f92c72a477ec29103faee8597f29}",
+      "method": "Статический анализ строк PE-файла guess_number.exe."
+    },
+    {
+      "id": 127,
+      "category": "Reverse",
+      "name": "Unpack & reverse",
+      "points": 100,
+      "flag": "BZ9dmq4c8g9G7bAY",
+      "method": "Распаковка ASPack в registration.exe через эмуляцию x86 до OEP (0x4016bb) и восстановление 16-символьного ключа из посимвольных проверок (0x40119b..0x40129f)."
     }
   ]
 }
