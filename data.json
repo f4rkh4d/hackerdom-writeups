@@ -4,8 +4,8 @@
     "domain": "hackerdom.farkhad.dev",
     "source": "https://2019.hackerdom.ru/board/",
     "team": "f4rkh4d",
-    "total_points": 4400,
-    "rank": 155,
+    "total_points": 4800,
+    "rank": 140,
     "updated_at": "2026-11-30"
   },
   "tasks": [
@@ -288,6 +288,38 @@
       "points": 100,
       "flag": "88d2feb2bb0ce3d30c6c7f0c93d9fb57",
       "method": "Извлечение маски флага из HTTP-заголовка X-Flag (4 неизвестных hex-символа) и подбор по проверке SHA256(SHA256(flag))."
+    },
+    {
+      "id": 70,
+      "category": "Contest",
+      "name": "ПэЭнГэ",
+      "points": 100,
+      "flag": "flag{l4zy_H4CK3rs_d0nt_g3T_MAg1C_FlaG5}",
+      "method": "Восстановление 12-байтного повторяющегося XOR-ключа 'WoAh_A_Key!?' по известному 16-байтному заголовку PNG (\\x89PNG...IHDR)."
+    },
+    {
+      "id": 72,
+      "category": "Contest",
+      "name": "ТэЭксТэ",
+      "points": 100,
+      "flag": "e45ebb6f612e1f4ebcff41360004aa24",
+      "method": "Перебор всех 8! = 40320 перестановок 8-символьных блоков с оценкой частотности английских слов: найдена перестановка (7, 3, 1, 5, 2, 6, 4, 0)."
+    },
+    {
+      "id": 76,
+      "category": "Contest",
+      "name": "ТиСиПи",
+      "points": 100,
+      "flag": "d7b309cb48a8f16c6c7660876d9840d9",
+      "method": "Извлечение скрытых ASCII-байтов из поля TCP Checksum (невалидные контрольные суммы) исходящих пакетов на 194.226.235.253."
+    },
+    {
+      "id": 80,
+      "category": "Network 2",
+      "name": "FTP",
+      "points": 100,
+      "flag": "flag{91e02cd2b8621d0c05197f645668c5c4}",
+      "method": "Сборка TCP-потока передачи данных FTP (/files/zip.zip, 12092 байт) из traffic.pcap и чтение извлечённого flag.png."
     }
   ]
 }
