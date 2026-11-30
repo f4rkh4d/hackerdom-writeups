@@ -4,7 +4,7 @@
     "domain": "hackerdom.farkhad.dev",
     "source": "https://2019.hackerdom.ru/board/",
     "team": "f4rkh4d",
-    "total_points": 8000,
+    "total_points": 8400,
     "rank": 129,
     "updated_at": "2026-11-30"
   },
@@ -432,6 +432,38 @@
       "points": 100,
       "flag": "I LOVE AYAHUASCA",
       "method": "Дизассемблирование обработчика WM_KEYDOWN (0x40118e): обращение CBC-XOR цепочки (p[0]=t[0]^2, p[i]=t[i]^t[i-1]) для 16 байт из .data (0x403048)."
+    },
+    {
+      "id": 123,
+      "category": "Reverse",
+      "name": "Лабиринт",
+      "points": 100,
+      "flag": "bea7ab1eb10ccade0000000f557dfbd7",
+      "method": "Разбор 8x8 лабиринта из .data (0x403000) в labyrinth.exe, поиск кратчайшего пути BFS (16 шагов) и упаковка 2-битных направлений в формат %08x%08x%08x%08x."
+    },
+    {
+      "id": 125,
+      "category": "Reverse",
+      "name": "Два аргумента",
+      "points": 100,
+      "flag": "041cb0c792f971d3f5277c34caef97ba f2582cab",
+      "method": "Восстановление 32-символьной строки argv[1] со стека (0x4010df) и вычисление CRC32('5b3ab03e6eeff12a4bb70a4bcfdcd39f') для argv[2] в two-arguments.exe."
+    },
+    {
+      "id": 132,
+      "category": "Reverse 2",
+      "name": "What about md5?",
+      "points": 100,
+      "flag": "93f710457a2992f4983c51166bde7ac7",
+      "method": "Эмуляция MSVC rand()/srand(0) из what-about-md5.exe: генерация 200 имён (по 40 длин 4..8), вычисление 10-значного пароля для каждого по хешу и MD5 от их конкатенации."
+    },
+    {
+      "id": 138,
+      "category": "Reverse 3",
+      "name": "PIN code",
+      "points": 100,
+      "flag": "05281792536",
+      "method": "Дизассемблирование 16-битного DOS-файла main.com: извлечение таблицы переходов конечного автомата (50 состояний по скан-кодам цифр 1..9, 0) и BFS от 0x16 к 0x14."
     }
   ]
 }

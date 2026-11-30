@@ -4,7 +4,7 @@
 
 - **Сайт:** https://hackerdom.farkhad.dev/
 - **Команда:** `f4rkh4d`
-- **Решено задач:** 53 (8000 баллов)
+- **Решено задач:** 57 (8400 баллов)
 - **Исходные данные:** [`data.json`](./data.json)
 
 ## Категории
@@ -18,12 +18,12 @@
 | **Intro** | 4 | 400 | Perfokaart, JS Check, Git, Фоточка |
 | **Hashes** | 4 | 400 | Rolling hash, SHA-1, День рождения, Hexstrings |
 | **Steganography** | 4 | 400 | Сонет, KEEP CALM, Белый квадрат, PNG |
-| **Reverse 2** | 4 | 400 | Python Crackme, Найди пароль, Валидация пароля, Jar Crackme |
+| **Reverse 2** | 5 | 500 | Python Crackme, Найди пароль, Валидация пароля, Jar Crackme, What about md5? |
 | **Contest** | 3 | 300 | ПэЭнГэ, ТэЭксТэ, ТиСиПи |
+| **Reverse** | 3 | 300 | Don't exit, Лабиринт, Два аргумента |
+| **Reverse 3** | 2 | 200 | WM_KEYDOWN, PIN code |
 | **HTTP** | 1 | 100 | Hidden flag |
 | **Network 2** | 1 | 100 | FTP |
-| **Reverse** | 1 | 100 | Don't exit |
-| **Reverse 3** | 1 | 100 | WM_KEYDOWN |
 
 ## Структура репозитория
 
