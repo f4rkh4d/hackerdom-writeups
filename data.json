@@ -4,8 +4,8 @@
     "domain": "hackerdom.farkhad.dev",
     "source": "https://2019.hackerdom.ru/board/",
     "team": "f4rkh4d",
-    "total_points": 11500,
-    "rank": 15,
+    "total_points": 11600,
+    "rank": 14,
     "updated_at": "2026-11-30"
   },
   "tasks": [
@@ -616,6 +616,14 @@
       "points": 100,
       "flag": "legendary computers",
       "method": "Анализ образа дискеты fdd.img (FAT12): разбор 16-битного загрузчика, который читает ANSWER.TXT и выполняет XOR 20 байт со смещения 13 с ключом по смещению 0x170."
+    },
+    {
+      "id": 73,
+      "category": "Contest",
+      "name": "ВОФФ",
+      "points": 100,
+      "flag": "232bd3180db2e7261ad2d94b725c9008",
+      "method": "Извлечение встроенного шрифта Julius из style.css (font.training.hackerdom.ru), определение сдвига глифов (-15 по ASCII 33..126), декодирование 10001 символа и вычисление MD5."
     }
   ]
 }

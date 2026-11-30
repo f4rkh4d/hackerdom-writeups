@@ -4,7 +4,7 @@
 
 - **Сайт:** https://hackerdom.farkhad.dev/
 - **Команда:** `f4rkh4d`
-- **Решено задач:** 76 (11500 баллов, 15 место)
+- **Решено задач:** 77 (11600 баллов, 14 место)
 - **Исходные данные:** [`data.json`](./data.json)
 
 ## Категории
@@ -18,7 +18,7 @@
 | **Intro** | 7 | 700 | XB, Угадай число, Perfokaart, JS Check, Git, Фоточка, XCF |
 | **Network** | 5 | 500 | HTTP + PSD = ♥, Find password, IP-адрес, USB, Netdump |
 | **Reverse 2** | 6 | 600 | Python Crackme, Найди пароль, Валидация пароля, Jar Crackme, What about md5?, Malloc and print flag |
-| **Contest** | 4 | 400 | ПэЭнГэ, ТэЭксТэ, ТиСиПи, БэЭмПэ |
+| **Contest** | 5 | 500 | ПэЭнГэ, ТэЭксТэ, ТиСиПи, БэЭмПэ, ВОФФ |
 | **Hashes** | 5 | 500 | Rolling hash, SHA-1, Торрент, День рождения, Hexstrings |
 | **Reverse** | 6 | 600 | Don't exit, Лабиринт, Два аргумента, Сатурн, Unpack & reverse, Disclaimer |
 | **Reverse 3** | 4 | 400 | WM_KEYDOWN, PIN code, Really easy crackme, Find serial number |
