@@ -4,7 +4,7 @@
 
 - **Сайт:** https://hackerdom.farkhad.dev/
 - **Команда:** `f4rkh4d`
-- **Решено задач:** 78 (11700 баллов, 14 место)
+- **Решено задач:** 79 (11800 баллов в архиве, 9 место на доске)
 - **Исходные данные:** [`data.json`](./data.json)
 
 ## Категории
@@ -22,7 +22,7 @@
 | **Hashes** | 5 | 500 | Rolling hash, SHA-1, Торрент, День рождения, Hexstrings |
 | **Reverse** | 6 | 600 | Don't exit, Лабиринт, Два аргумента, Сатурн, Unpack & reverse, Disclaimer |
 | **Reverse 3** | 4 | 400 | WM_KEYDOWN, PIN code, Really easy crackme, Find serial number |
-| **Network 2** | 2 | 200 | FTP, ICMP ** |
+| **Network 2** | 3 | 300 | FTP, ICMP **, PCAPs |
 | **HTTP** | 1 | 100 | Hidden flag |
 | **Linux** | 1 | 100 | FDD |
 
