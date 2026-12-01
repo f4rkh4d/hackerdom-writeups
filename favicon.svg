@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="hackerdom.farkhad.dev">
+  <rect width="64" height="64" rx="14" fill="#202124"/>
+  <path d="M18 17v30" stroke="#ffffff" stroke-width="5" stroke-linecap="round"/>
+  <path d="M18 19h22l-5 8 5 8H18" fill="#1a73e8"/>
+  <path d="M18 19h22l-5 8 5 8H18" fill="none" stroke="#ffffff" stroke-width="3.5" stroke-linejoin="round"/>
+</svg>
