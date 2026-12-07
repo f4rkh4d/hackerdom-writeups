@@ -1,0 +1,386 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Защита (16 задач) — Hackerdom 2019–2020 | hackerdom.farkhad.dev</title>
+  <link rel="icon" type="image/svg+xml" href="./favicon.svg">
+  <style>
+    :root {
+      --bg: #f8f9fa;
+      --surface: #ffffff;
+      --surface-subtle: #f3f5f7;
+      --border: #dadce0;
+      --border-soft: #e8eaed;
+      --text: #202124;
+      --text-secondary: #5f6368;
+      --text-muted: #80868b;
+      --accent: #1a73e8;
+      --accent-soft: #e8f0fe;
+      --ok: #1e8e3e;
+      --ok-soft: #e6f4ea;
+      --code-bg: #f1f3f4;
+      --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+      --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: var(--sans);
+      font-size: 14px;
+      line-height: 1.5;
+      color: var(--text);
+      background: var(--bg);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    .container {
+      width: 100%;
+      max-width: 920px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(255, 255, 255, 0.92);
+      -webkit-backdrop-filter: blur(12px);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border-soft);
+    }
+
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      min-height: 56px;
+      padding: 10px 0;
+    }
+
+    .brand-path {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-family: var(--mono);
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+    .brand-path a { color: var(--text-secondary); font-weight: 500; }
+    .brand-path a:hover { color: var(--text); text-decoration: none; }
+    .brand-current { color: var(--text); font-weight: 600; }
+
+    .progress-pill {
+      font-family: var(--mono);
+      font-size: 12px;
+      font-variant-numeric: tabular-nums;
+      color: var(--text-secondary);
+      background: var(--surface-subtle);
+      border: 1px solid var(--border-soft);
+      padding: 4px 10px;
+      border-radius: 6px;
+    }
+
+    main {
+      padding: 24px 0 48px;
+    }
+
+    .head {
+      margin-bottom: 20px;
+    }
+
+    .head h1 {
+      margin: 0;
+      font-size: clamp(20px, 3vw, 26px);
+      font-weight: 600;
+      letter-spacing: -0.02em;
+    }
+
+    .head p {
+      margin: 6px 0 0;
+      color: var(--text-secondary);
+      font-size: 14px;
+    }
+
+    .list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border-soft);
+      border-radius: 10px;
+      padding: 14px 16px;
+      display: grid;
+      grid-template-columns: 32px 1fr;
+      gap: 12px;
+      align-items: start;
+      transition: border-color 140ms, background 140ms;
+    }
+
+    .card.is-done {
+      background: #fafbfc;
+      border-color: var(--border-soft);
+      opacity: 0.65;
+    }
+
+    .num-btn {
+      width: 28px;
+      height: 28px;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      background: var(--surface-subtle);
+      color: var(--text-secondary);
+      font-family: var(--mono);
+      font-size: 12px;
+      font-weight: 600;
+      font-variant-numeric: tabular-nums;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .card.is-done .num-btn {
+      background: var(--ok-soft);
+      border-color: var(--ok);
+      color: var(--ok);
+    }
+
+    .card-top {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 6px;
+    }
+
+    .card-title {
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    .card-cat {
+      font-family: var(--mono);
+      font-size: 11.5px;
+      color: var(--text-muted);
+      background: var(--surface-subtle);
+      padding: 2px 7px;
+      border-radius: 5px;
+    }
+
+    .logic {
+      margin: 0 0 8px;
+      font-size: 14px;
+      color: var(--text);
+      line-height: 1.55;
+    }
+
+    .logic b {
+      font-weight: 600;
+      color: var(--accent);
+    }
+
+    .flag-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .flag {
+      font-family: var(--mono);
+      font-size: 12px;
+      background: var(--code-bg);
+      padding: 3px 7px;
+      border-radius: 5px;
+      word-break: break-all;
+      color: var(--text);
+    }
+
+    .back-link {
+      display: inline-block;
+      margin-top: 24px;
+      font-size: 13px;
+      font-family: var(--mono);
+    }
+
+    @media (max-width: 560px) {
+      .container { padding: 0 14px; }
+      .card { padding: 12px 14px; gap: 10px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="brand-path">
+        <a href="./">hackerdom</a>
+        <span>/</span>
+        <span class="brand-current">защита (16)</span>
+      </div>
+      <span class="progress-pill" id="prog">0 / 16</span>
+    </div>
+  </header>
+
+  <main>
+    <div class="container">
+      <div class="head">
+        <h1>16 задач на защиту — коротко и по логике</h1>
+        <p>Нажимай на номер слева, чтобы отмечать уже рассказанные задачи.</p>
+      </div>
+
+      <div class="list" id="list"></div>
+
+      <a class="back-link" href="./">&larr; Вернуться ко всем 80 задачам</a>
+    </div>
+  </main>
+
+  <script>
+    const TASKS = [
+      {
+        cat: "Intro",
+        name: "Git",
+        flag: "FHQ{XApZmqaSa47Wfc8uvsTq}",
+        logic: "Пароль удалили в новом коммите, но Git хранит всю историю → <b>git log -p --all</b> → забрал пароль из старого коммита."
+      },
+      {
+        cat: "Intro",
+        name: "Фоточка",
+        flag: "Fhq{c0mpr3ss10n_1s_n0t_4n_0pt10n}",
+        logic: "Картинка не открывалась → утилита <b>file</b> показала архив <b>XZ → tar → 100.jpg</b> → распаковал и прочитал флаг на фото."
+      },
+      {
+        cat: "Intro",
+        name: "Угадай число",
+        flag: "FHQ{f644f92c72a477ec29103faee8597f29}",
+        logic: "Вместо игры прогнал <b>guess_number.exe</b> через <b>strings</b> → флаг лежал в бинарнике открытым текстом."
+      },
+      {
+        cat: "Intro",
+        name: "JS Check",
+        flag: "JAVASCRIPT_CHECK_IS_WEAK",
+        logic: "Проверка пароля шла на клиенте в JS → в коде страницы видно склейку двух элементов массива → подставил пароль и получил флаг."
+      },
+      {
+        cat: "Cryptography",
+        name: "Древнеримская замена",
+        flag: "fhqcryptosimple",
+        logic: "Классический шифр Цезаря → сдвинул буквы алфавита на 16 позиций → получил читаемую строку с флагом."
+      },
+      {
+        cat: "Cryptography",
+        name: "RSA–1",
+        flag: "RSA{8f9eab1d86afa0c81ff76b13a8c4811775ea359c071f7a001a97bd76d3c3453e}",
+        logic: "В RSA шифрование c = m^e mod N; здесь <b>e = 1</b>, значит текст не шифровался → перевёл c из hex в ASCII."
+      },
+      {
+        cat: "Cryptography",
+        name: "RSA–2",
+        flag: "RSA{f2a67c9d8edaa0212dcf12708e78b659827c54f18ef496736dfee957620828e7}",
+        logic: "В условии уже дана функция Эйлера φ(N) → посчитал обратный ключ <b>d = e⁻¹ mod φ(N)</b> → расшифровал m = c^d mod N."
+      },
+      {
+        cat: "Hashes",
+        name: "Hexstrings",
+        flag: "fhq{381974f1fb5a34923ba0a9d4f7b5a1e2}",
+        logic: "Каждый символ захеширован отдельно в MD5 без соли → собрал словарь <b>md5(char) → char</b> для ASCII и восстановил текст."
+      },
+      {
+        cat: "Hashes",
+        name: "Rolling hash",
+        flag: "r0ll1ng_h4sh_w1th0ut_m0d",
+        logic: "Полиномиальный хеш по базе 256 без модуля — это просто байты строки как одно большое число → перевёл число обратно в байты."
+      },
+      {
+        cat: "Steganography",
+        name: "Белый квадрат",
+        flag: "keyaa956e7549bb1b98043a",
+        logic: "В палитре GIF оба цвета были белыми (#FFFFFF) → перекрасил один цвет в чёрный → на квадрате проявился флаг."
+      },
+      {
+        cat: "Steganography",
+        name: "KEEP CALM",
+        flag: "welcometosteganography",
+        logic: "В заголовке PNG (IHDR) занизили высоту картинки (612 вместо 728) → увеличил высоту в байтах и пересчитал CRC32 → открылся низ с флагом."
+      },
+      {
+        cat: "Steganography",
+        name: "PNG",
+        flag: "steganography_is_easy",
+        logic: "Внутри PNG проверил текстовые метаданные (чанк iTXt Comment) → нашёл строку и расшифровал её сдвигом Цезаря на -7."
+      },
+      {
+        cat: "Network",
+        name: "Find password",
+        flag: "flag{bigdataisaproblemnotasolution}",
+        logic: "В дампе трафика записан Telnet (порт 23), он не шифруется → в Wireshark сделал <b>Follow TCP Stream</b> и увидел пароль."
+      },
+      {
+        cat: "Network",
+        name: "Netdump",
+        flag: "JUSTASTRANGEICMPBYTES",
+        logic: "В дампе идут пакеты ICMP Echo Request (ping), и в каждом лежит ровно по 1 байту → склеил эти байты подряд и получил флаг."
+      },
+      {
+        cat: "Reverse 2",
+        name: "Malloc and print flag",
+        flag: "UPX...? sounds like a delivery service :)",
+        logic: "Бинарник был сжат упаковщиком UPX (видно по сигнатуре внутри) → распаковал командой <b>upx -d</b> и прочитал строку флага."
+      },
+      {
+        cat: "Injections",
+        name: "SQL 1–3 (базовые SQLi)",
+        flag: "Решено на 2019.hackerdom.ru",
+        logic: "В учебном сервисе ввод подставлялся в SQL-запрос напрямую строкой, без prepared statements → это позволило изменить условие WHERE и прочитать нужную запись из таблицы."
+      }
+    ];
+
+    const done = new Set(JSON.parse(localStorage.getItem("defense_done") || "[]"));
+
+    function render() {
+      document.getElementById("prog").textContent = `${done.size} / ${TASKS.length}`;
+      const list = document.getElementById("list");
+      list.innerHTML = TASKS.map((t, i) => {
+        const isDone = done.has(i);
+        const num = String(i + 1).padStart(2, "0");
+        return `
+          <article class="card${isDone ? " is-done" : ""}">
+            <button type="button" class="num-btn" onclick="toggle(${i})" title="Отметить">${isDone ? "✓" : num}</button>
+            <div>
+              <div class="card-top">
+                <span class="card-title">${t.name}</span>
+                <span class="card-cat">${t.cat}</span>
+              </div>
+              <p class="logic">${t.logic}</p>
+              <div class="flag-row">
+                <code class="flag">${t.flag}</code>
+              </div>
+            </div>
+          </article>`;
+      }).join("");
+    }
+
+    function toggle(i) {
+      if (done.has(i)) done.delete(i);
+      else done.add(i);
+      localStorage.setItem("defense_done", JSON.stringify([...done]));
+      render();
+    }
+
+    render();
+  </script>
+</body>
+</html>
