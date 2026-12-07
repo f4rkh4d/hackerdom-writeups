@@ -716,6 +716,28 @@
       border-bottom: 1px solid var(--border-soft);
     }
 
+    .statement-box {
+      border-left: 2px solid var(--border);
+      padding-left: 16px;
+      max-width: 780px;
+      margin-bottom: 14px;
+    }
+
+    .statement-label {
+      font-family: var(--mono);
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--text-secondary);
+      margin-bottom: 4px;
+    }
+
+    .statement-text {
+      margin: 0;
+      color: var(--text-secondary);
+      font-size: 13.5px;
+      line-height: 1.6;
+    }
+
     .story-box {
       border-left: 2px solid var(--accent);
       padding-left: 16px;
@@ -1227,6 +1249,7 @@
           t.category.toLowerCase().includes(q) ||
           t.flag.toLowerCase().includes(q) ||
           t.method.toLowerCase().includes(q) ||
+          (t.statement && t.statement.toLowerCase().includes(q)) ||
           (t.story && t.story.toLowerCase().includes(q))
         );
       });
@@ -1300,6 +1323,10 @@
           </tr>
           <tr class="story-row${isOpen ? " open" : ""}" id="story-${t.id}">
             <td colspan="5">
+              ${t.statement ? `<div class="statement-box">
+                <div class="statement-label">// условие</div>
+                <p class="statement-text">${esc(t.statement)}</p>
+              </div>` : ""}
               <div class="story-box">
                 <div class="story-label">// как решал</div>
                 <p class="story-text">${esc(story)}</p>
