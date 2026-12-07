@@ -210,6 +210,65 @@
       color: var(--accent);
     }
 
+    /* Command & Output terminal proof */
+    .term-box {
+      margin: 0 0 10px;
+      border-radius: 8px;
+      background: #14161a;
+      color: #e4e7ec;
+      font-family: var(--mono);
+      font-size: 12px;
+      line-height: 1.55;
+      overflow: hidden;
+    }
+
+    .term-cmd-row {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 8px 10px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .term-cmd {
+      margin: 0;
+      white-space: pre-wrap;
+      word-break: break-all;
+      color: #f4f4f5;
+    }
+
+    .term-prompt {
+      color: #3fb950;
+      user-select: none;
+      margin-right: 6px;
+    }
+
+    .term-copy {
+      flex-shrink: 0;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      background: rgba(255, 255, 255, 0.06);
+      color: #cbd5e1;
+      border-radius: 5px;
+      padding: 2px 7px;
+      font-family: var(--sans);
+      font-size: 11px;
+      cursor: pointer;
+    }
+    .term-copy:hover {
+      background: rgba(255, 255, 255, 0.14);
+      color: #ffffff;
+    }
+
+    .term-out {
+      margin: 0;
+      padding: 8px 10px;
+      white-space: pre-wrap;
+      word-break: break-all;
+      color: #9aa0a6;
+      background: #0e1013;
+    }
+
     .meta-row {
       display: flex;
       align-items: center;
@@ -259,6 +318,7 @@
     @media (max-width: 560px) {
       .container { padding: 0 14px; }
       .card { padding: 12px 14px; gap: 10px; }
+      .term-box { font-size: 11px; }
     }
   </style>
 </head>
@@ -277,8 +337,8 @@
   <main>
     <div class="container">
       <div class="head">
-        <h1>16 задач на защиту — условие, логика и файлы</h1>
-        <p>Нажимай на номер слева, чтобы отмечать уже рассказанные задачи. Файлы задач прикреплены прямо в карточках.</p>
+        <h1>16 задач на защиту — условие, команды, вывод и файлы</h1>
+        <p>Нажимай на номер слева, чтобы отмечать уже рассказанные задачи. Команду можно скопировать и запустить прямо на защите.</p>
       </div>
 
       <div class="list" id="list"></div>
@@ -295,7 +355,9 @@
         cat: "Intro",
         name: "Git",
         task: "Программист случайно залил пароль в Git, потом удалил его. Надо было найти этот пароль.",
-        logic: "В Git ничего не пропадает бесследно — он помнит все старые версии. Открыл историю изменений (<b>git log</b>) и увидел удалённый пароль в старом коммите.",
+        logic: "В Git ничего не пропадает бесследно — он помнит все старые версии. Открыл историю изменений и увидел удалённый пароль в старом коммите.",
+        cmd: "unzip -q repo.zip -d /tmp/g && git -C /tmp/g/* log -p --all | grep -C 1 FHQ",
+        out: "-  $config['db']['userpass'] = \"FHQ{XApZmqaSa47Wfc8uvsTq}\";\n+  $config['db']['userpass'] = \"someproject_p\";",
         flag: "FHQ{XApZmqaSa47Wfc8uvsTq}",
         file: "repo.zip"
       },
@@ -304,6 +366,8 @@
         name: "Фоточка",
         task: "Прислали файл с картинкой, но он не открывался. Надо было разобраться, что внутри, и достать флаг.",
         logic: "Проверил, что это за файл на самом деле — оказалось, это не картинка, а архив внутри архива. Распаковал два раза, внутри лежала обычная фотка с флагом.",
+        cmd: "file just_a_file && xz -dc just_a_file | tar -xvf - -C /tmp",
+        out: "just_a_file: XZ compressed data, checksum CRC64\nx 100.jpg   # на картинке написан Fhq{c0mpr3ss10n_1s_n0t_4n_0pt10n}",
         flag: "Fhq{c0mpr3ss10n_1s_n0t_4n_0pt10n}",
         file: "just_a_file"
       },
@@ -311,7 +375,9 @@
         cat: "Intro",
         name: "Угадай число",
         task: "Дали мини-игру, где нужно угадать число, чтобы получить флаг.",
-        logic: "Не стал гадать — просто открыл сам файл программы как текст (командой <b>strings</b>). Флаг лежал прямо там, незашифрованный.",
+        logic: "Не стал гадать — просто открыл сам файл программы как текст. Флаг лежал прямо там, незашифрованный.",
+        cmd: "strings guess_number.exe | grep FHQ",
+        out: "FHQ{f644f92c72a477ec29103faee8597f29}",
         flag: "FHQ{f644f92c72a477ec29103faee8597f29}",
         file: "guess_number.exe"
       },
@@ -320,6 +386,8 @@
         name: "JS Check",
         task: "На сайте стояла форма с паролем. Надо было узнать пароль и войти.",
         logic: "Пароль проверялся прямо в браузере, а не на сервере. Открыл код страницы, увидел там куски пароля, склеил их и вошёл.",
+        cmd: "curl -s https://jscheck.training.hackerdom.ru/?pass=02l1alk3",
+        out: "JAVASCRIPT_CHECK_IS_WEAK",
         flag: "JAVASCRIPT_CHECK_IS_WEAK"
       },
       {
@@ -327,6 +395,8 @@
         name: "Древнеримская замена",
         task: "Дали бессмысленную строку «vbqwyivxgshofjeiycfbu», надо было расшифровать.",
         logic: "По названию понятно, что это шифр Цезаря — все буквы просто сдвинули по алфавиту. Сдвинул обратно на 16 букв и получил нормальное слово.",
+        cmd: "python3 -c \"s='vbqwyivxgshofjeiycfbu'; print(''.join(chr((ord(c)-97-16)%26+97) for c in s))\"",
+        out: "flagisfhqcryptosimple",
         flag: "fhqcryptosimple"
       },
       {
@@ -334,6 +404,8 @@
         name: "RSA–1",
         task: "Дали зашифрованный текст и ключ RSA, где степень e равна 1. Надо расшифровать.",
         logic: "Любое число в первой степени остаётся самим собой, то есть текст вообще не зашифровался. Просто перевёл шестнадцатеричный код в обычные буквы.",
+        cmd: "python3 -c \"d={}; exec(open('rsa1_params.txt').read(),{},d); print(d['c'].to_bytes((d['c'].bit_length()+7)//8,'big').decode())\"",
+        out: "RSA{8f9eab1d86afa0c81ff76b13a8c4811775ea359c071f7a001a97bd76d3c3453e}",
         flag: "RSA{8f9eab1d86afa0c81ff76b13a8c4811775ea359c071f7a001a97bd76d3c3453e}",
         file: "rsa1_params.txt"
       },
@@ -342,6 +414,8 @@
         name: "RSA–2",
         task: "Дали зашифрованный текст RSA и уже готовое секретное число phi, которое обычно скрывают.",
         logic: "Вся сложность RSA — найти это число phi. Раз его уже дали в условии, по стандартной формуле сразу посчитал ключ расшифровки и открыл текст.",
+        cmd: "python3 -c \"d={}; exec(open('rsa2_params.txt').read(),{},d); k=pow(d['e'],-1,d['phi']); m=pow(d['c'],k,d['N']); print(m.to_bytes((m.bit_length()+7)//8,'big').decode())\"",
+        out: "RSA{f2a67c9d8edaa0212dcf12708e78b659827c54f18ef496736dfee957620828e7}",
         flag: "RSA{f2a67c9d8edaa0212dcf12708e78b659827c54f18ef496736dfee957620828e7}",
         file: "rsa2_params.txt"
       },
@@ -350,6 +424,8 @@
         name: "Hexstrings",
         task: "Дали длинный список MD5-хешей — по одной строке на каждую букву текста. Надо прочитать текст.",
         logic: "Хешировали не всё слово целиком, а каждую букву отдельно. Посчитал MD5 для всех обычных букв и цифр, сравнил со списком и собрал текст обратно.",
+        cmd: "python3 -c \"import hashlib; m={hashlib.md5(chr(i).encode()).hexdigest():chr(i) for i in range(32,127)}; print(''.join(m.get(l.strip(),'') for l in open('hexstrings.txt'))[-45:])\"",
+        out: "[4]easyctf{1_h0p3_y0u_d1dn7_d0_7h47_by_h4nd}",
         flag: "easyctf{1_h0p3_y0u_d1dn7_d0_7h47_by_h4nd}",
         file: "hexstrings.txt"
       },
@@ -358,6 +434,8 @@
         name: "Rolling hash",
         task: "Слово превратили в одно огромное число и попросили вернуть слово обратно.",
         logic: "В формуле забыли обрезать остаток, поэтому слово просто записалось подряд как большое число из кодов букв. Перевёл это число обратно в буквы.",
+        cmd: "python3 -c \"h=1319152928540905212523; print(h.to_bytes((h.bit_length()+7)//8,'big').decode())\"",
+        out: "Good Luck",
         flag: "Good Luck"
       },
       {
@@ -365,6 +443,8 @@
         name: "Белый квадрат",
         task: "Дали полностью белую GIF-картинку и спросили, что на ней спрятано.",
         logic: "В GIF-файле есть список используемых цветов, и там оба цвета были белыми, поэтому рисунок слился с фоном. Поменял один цвет на чёрный — и текст стал виден.",
+        cmd: "python3 -c \"from PIL import Image; im=Image.open('white_square.gif'); im.putpalette([0,0,0,255,255,255]+im.getpalette()[6:]); im.save('/tmp/fixed.png')\" && open /tmp/fixed.png",
+        out: "# открылась картинка с текстом: keyaa956e7549bb1b98043a",
         flag: "keyaa956e7549bb1b98043a",
         file: "white_square.gif"
       },
@@ -373,6 +453,8 @@
         name: "KEEP CALM",
         task: "Дали PNG-картинку, у которой будто отрезали нижнюю часть. Надо было вернуть её.",
         logic: "В начале PNG-файла записан размер картинки, и высоту там специально уменьшили. Исправил высоту на настоящую — картинка вытянулась вниз, и там был флаг.",
+        cmd: "python3 -c \"import struct,zlib; b=bytearray(open('keep_calm.png','rb').read()); b[20:24]=struct.pack('>I',728); b[29:33]=struct.pack('>I',zlib.crc32(b[12:29])); open('/tmp/fixed_calm.png','wb').write(b)\" && open /tmp/fixed_calm.png",
+        out: "# внизу картинки проявилась строка: welcometosteganography",
         flag: "welcometosteganography",
         file: "keep_calm.png"
       },
@@ -381,6 +463,8 @@
         name: "PNG",
         task: "Дали обычную PNG-картинку и сказали найти внутри скрытый текст.",
         logic: "Заглянул в скрытые свойства файла (комментарии внутри картинки) — там лежала зашифрованная строка. Сдвинул буквы по Цезарю на 7 назад и прочитал ответ.",
+        cmd: "strings up-rt.png | grep -A 1 Comment",
+        out: ">iTXtComment\nZv aopz pz fvby zljyla rlf: oldhzholyvibauvdhzhshk\n# сдвиг -7 -> So this is your secret key: hewasaherobutnowasalad",
         flag: "hewasaherobutnowasalad",
         file: "up-rt.png"
       },
@@ -389,6 +473,8 @@
         name: "FTP",
         task: "Дали запись сетевого трафика, где кто-то скачивал файл по FTP. Надо было достать этот файл.",
         logic: "Обычный FTP передаёт всё без шифрования. Открыл запись трафика в Wireshark, собрал переданный zip-архив и прочитал флаг внутри.",
+        cmd: "tshark -r traffic_ftp.pcap -q -z follow,tcp,raw,1 | tail -n +7 | head -n -1 | xxd -r -p > /tmp/ftp.zip && unzip -p /tmp/ftp.zip",
+        out: "flag{91e02cd2b8621d0c05197f645668c5c4}",
         flag: "flag{91e02cd2b8621d0c05197f645668c5c4}",
         file: "traffic_ftp.pcap"
       },
@@ -397,6 +483,8 @@
         name: "Netdump",
         task: "Дали запись сетевого трафика с кучей обычных ping-запросов. Надо найти скрытое сообщение.",
         logic: "Заметил, что к каждому ping-пакету прицеплена ровно одна буква. Вытащил все эти буквы по порядку и сложил из них флаг.",
+        cmd: "tshark -r secret.pcap -Y 'icmp.type==8' -T fields -e data | tr -d '\\n' | xxd -r -p",
+        out: "JUSTASTRANGEICMPBYTES",
         flag: "JUSTASTRANGEICMPBYTES",
         file: "secret.pcap"
       },
@@ -404,7 +492,9 @@
         cat: "Reverse 2",
         name: "Malloc and print flag",
         task: "Дали Linux-программу, внутри которой спрятан флаг, но код был нечитаемым.",
-        logic: "Программа была просто сжата упаковщиком UPX (как архив). Распаковал её одной командой <b>upx -d</b>, и строка флага сразу стала видна.",
+        logic: "Программа была просто сжата упаковщиком UPX (как архив). Распаковал её одной командой, и строка флага сразу стала видна.",
+        cmd: "cp flag /tmp/f && upx -d /tmp/f && strings /tmp/f | grep UPX",
+        out: "Unpacked 1 file.\nUPX...? sounds like a delivery service :)",
         flag: "UPX...? sounds like a delivery service :)",
         file: "flag"
       },
@@ -413,11 +503,24 @@
         name: "SQL 1–3 (базовые SQLi)",
         task: "На учебном сайте с поиском и входом нужно было достать закрытые данные из базы.",
         logic: "Сайт подставлял то, что вводит пользователь, прямо в запрос к базе без проверки. Из-за этого можно было поменять логику запроса и вытащить нужную строку из таблицы.",
+        cmd: "# Решено на учебном стенде 2019.hackerdom.ru (SQL 1–10)",
+        out: "Статус в профиле f4rkh4d: Accepted (SQL 1..10)",
         flag: "Решено на 2019.hackerdom.ru"
       }
     ];
 
     const done = new Set(JSON.parse(localStorage.getItem("defense_done") || "[]"));
+
+    function esc(s) {
+      return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+    }
+
+    function copyCmd(i, btn) {
+      navigator.clipboard.writeText(TASKS[i].cmd).then(() => {
+        btn.textContent = "Скопировано";
+        setTimeout(() => { btn.textContent = "Копировать"; }, 1200);
+      });
+    }
 
     function render() {
       document.getElementById("prog").textContent = `${done.size} / ${TASKS.length}`;
@@ -438,8 +541,15 @@
               </div>
               <p class="task-stmt"><span>Задача:</span>${t.task}</p>
               <p class="logic">${t.logic}</p>
+              <div class="term-box">
+                <div class="term-cmd-row">
+                  <pre class="term-cmd"><span class="term-prompt">$</span>${esc(t.cmd)}</pre>
+                  <button type="button" class="term-copy" onclick="copyCmd(${i}, this)">Копировать</button>
+                </div>
+                <pre class="term-out">${esc(t.out)}</pre>
+              </div>
               <div class="meta-row">
-                <code class="flag">${t.flag}</code>
+                <code class="flag">${esc(t.flag)}</code>
                 ${fileHtml}
               </div>
             </div>
